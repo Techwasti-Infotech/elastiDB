@@ -55,6 +55,7 @@ npm run build
 
 - **[Usage Guide](docs/USAGE_GUIDE.md)** — Step-by-step walkthrough of every feature, LLM/MCP setup, and shortcuts
 - **[Architecture & Security Design](docs/ARCHITECTURE.md)** — MV3 extension structure, Read-Only Guard rules, and grounding loop
+- **[Chrome Web Store Publishing Guide](docs/CHROME_WEB_STORE_PUBLISHING.md)** — Packaging, store listing, permission justifications, and automated CWS release setup
 - **[Contributing Guide](CONTRIBUTING.md)** — Local dev setup, scripts, security invariants, and commit conventions
 - **[Pull Request Guide](docs/PULL_REQUEST_GUIDE.md)** & **[PR Template](.github/PULL_REQUEST_TEMPLATE.md)** — Review checklist and CI expectations
 
