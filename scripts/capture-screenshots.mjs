@@ -13,6 +13,7 @@ function readBody(req) {
 }
 
 function startMockServers() {
+  let statsPoll = 0;
   const indices = [
     { index: 'logs-2026-02', health: 'green', status: 'open', pri: '2', rep: '1', docs: 482100, size: 84000000 },
     { index: 'orders-prod', health: 'yellow', status: 'open', pri: '3', rep: '1', docs: 129450, size: 32000000 },
@@ -88,6 +89,7 @@ function startMockServers() {
     }
 
     if (urlPath.startsWith('/_nodes/stats')) {
+      statsPoll += 1;
       res.end(
         JSON.stringify({
           nodes: {
@@ -95,19 +97,31 @@ function startMockServers() {
               name: 'es-prod-node-1',
               host: '10.0.1.12',
               ip: '10.0.1.12',
-              os: { cpu: { percent: 28 } },
+              os: { cpu: { percent: 26 + ((statsPoll * 7) % 18) } },
               jvm: { mem: { heap_used_percent: 48, heap_used_in_bytes: 2048000000, heap_max_in_bytes: 4294967296 } },
               fs: { total: { total_in_bytes: 250000000000, available_in_bytes: 162000000000 } },
-              indices: { docs: { count: 340000 }, search: { query_total: 18420 } },
+              indices: {
+                docs: { count: 340000 },
+                search: { query_total: 18420 + statsPoll * 120, query_time_in_millis: 92000 + statsPoll * 480 },
+                indexing: { index_total: 4200 + statsPoll * 45, index_time_in_millis: 12000 + statsPoll * 135 },
+                segments: { memory_in_bytes: 64000000 },
+                query_cache: { memory_size_in_bytes: 28000000 },
+              },
             },
             n2: {
               name: 'es-prod-node-2',
               host: '10.0.1.13',
               ip: '10.0.1.13',
-              os: { cpu: { percent: 21 } },
+              os: { cpu: { percent: 21 + ((statsPoll * 5) % 14) } },
               jvm: { mem: { heap_used_percent: 39, heap_used_in_bytes: 1680000000, heap_max_in_bytes: 4294967296 } },
               fs: { total: { total_in_bytes: 250000000000, available_in_bytes: 178000000000 } },
-              indices: { docs: { count: 325750 }, search: { query_total: 15910 } },
+              indices: {
+                docs: { count: 325750 },
+                search: { query_total: 15910 + statsPoll * 90, query_time_in_millis: 74000 + statsPoll * 360 },
+                indexing: { index_total: 3900 + statsPoll * 30, index_time_in_millis: 11000 + statsPoll * 90 },
+                segments: { memory_in_bytes: 58000000 },
+                query_cache: { memory_size_in_bytes: 22000000 },
+              },
             },
           },
         })
@@ -518,6 +532,14 @@ async function run() {
     await page.getByTestId('nav-dashboard').click();
     await page.getByText('logs-2026-02').waitFor();
     await page.screenshot({ path: path.join(outDir, '01-dashboard.png') });
+
+    // 1b. Cluster Resource Monitoring Graphs
+    await page.getByTestId('nav-monitoring').click();
+    await page.getByTestId('mon-cpu-kpi').waitFor();
+    await page.getByRole('button', { name: 'Sample Now' }).click();
+    await page.getByRole('button', { name: 'Sample Now' }).click();
+    await page.getByRole('img', { name: 'CPU Utilization (%)' }).waitFor();
+    await page.screenshot({ path: path.join(outDir, '10-monitoring.png') });
 
     // 2. Nodes & Shards Matrix + Explain
     await page.getByTestId('nav-nodes').click();

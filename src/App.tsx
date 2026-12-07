@@ -7,6 +7,7 @@ import {
   Database,
   FileText,
   Layers,
+  LineChart,
   ListTodo,
   Moon,
   Search,
@@ -20,6 +21,7 @@ import type { AppPage } from './types';
 import { CopilotDrawer } from './components/CopilotDrawer';
 import { CommandPalette } from './components/CommandPalette';
 import { DashboardPage } from './pages/DashboardPage';
+import { MonitoringPage } from './pages/MonitoringPage';
 import { NodesShardsPage } from './pages/NodesShardsPage';
 import { IndicesPage } from './pages/IndicesPage';
 import { DocumentsPage } from './pages/DocumentsPage';
@@ -32,6 +34,7 @@ import { SettingsPage } from './pages/SettingsPage';
 
 const NAV_ITEMS: Array<{ id: AppPage; label: string; icon: React.ReactNode }> = [
   { id: 'dashboard', label: 'Dashboard', icon: <Activity className="w-4 h-4" /> },
+  { id: 'monitoring', label: 'Monitoring', icon: <LineChart className="w-4 h-4" /> },
   { id: 'nodes', label: 'Nodes & Shards', icon: <Server className="w-4 h-4" /> },
   { id: 'indices', label: 'Indices', icon: <Database className="w-4 h-4" /> },
   { id: 'documents', label: 'Documents', icon: <FileText className="w-4 h-4" /> },
@@ -202,6 +205,7 @@ const Shell: React.FC = () => {
         {/* Page Content */}
         <main className="flex-1 overflow-y-auto p-6 min-w-0">
           {activePage === 'dashboard' && <DashboardPage />}
+          {activePage === 'monitoring' && <MonitoringPage />}
           {activePage === 'nodes' && <NodesShardsPage />}
           {activePage === 'indices' && <IndicesPage />}
           {activePage === 'documents' && <DocumentsPage />}

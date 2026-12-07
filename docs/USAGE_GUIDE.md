@@ -46,13 +46,22 @@ Open **Settings → Clusters**:
 
 ---
 
-## 3. Cluster Dashboard
+## 3. Cluster Dashboard & Resource Monitoring
 
 ![Cluster Dashboard](screenshots/01-dashboard.png)
 
 - Displays live cluster health (`green`, `yellow`, `red`), active shard percentage, node count, active vs. unassigned shards, total indices & documents, total store size, and engine/Lucene version.
 - Click **Diagnose with AI** to immediately ask the Read-Only AI Copilot to analyze cluster health, unassigned shards, and largest indices.
 - Click **Browse Docs** on any top index to jump straight into the **Documents Explorer**.
+
+### Live Resource Monitoring Graphs
+
+![Cluster Resource Monitoring](screenshots/10-monitoring.png)
+
+Open **Monitoring** in the sidebar (or `Ctrl+K` → `Resource Monitoring`) to watch live cluster telemetry polled from `/_nodes/stats/os,jvm,fs,indices,thread_pool`:
+- **Time-Series Graphs**: Average & Peak CPU %, JVM Heap & Disk %, Search QPS & Indexing Rate (ops/s), and Average Search/Indexing Latency (ms).
+- **Per-Node & Storage Breakdowns**: Horizontal bar charts comparing per-node JVM Heap usage and top indices by disk storage, plus segment memory, query cache memory, and thread-pool rejections.
+- **Polling Controls**: Switch auto-refresh interval (`5s`, `10s`, `30s`), **Pause/Resume**, or click **Sample Now** / **Analyze Load with AI**.
 
 ---
 

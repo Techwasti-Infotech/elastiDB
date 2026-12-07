@@ -453,6 +453,13 @@ export class EsClient {
     return this.requestJson<Record<string, Record<string, unknown>>>('GET', '/_all/_mapping');
   }
 
+  async getDetailedNodeStatsRaw(): Promise<Record<string, unknown>> {
+    return this.requestJson<Record<string, unknown>>(
+      'GET',
+      '/_nodes/stats/os,jvm,fs,indices,thread_pool'
+    );
+  }
+
   async analyzeText(params: {
     indexName?: string;
     field?: string;

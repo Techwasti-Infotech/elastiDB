@@ -9,7 +9,7 @@
 ## Key Features
 
 - **Multi-Cluster Management & Diagnostics**: Save multiple clusters with environment badges (`local`, `dev`, `staging`, `production`), Basic/API Key/Bearer auth, optional **session-only credentials**, optional **read-only cluster lock**, and categorized error diagnostics (`network`, `cors`, `auth`, `tls`, `timeout`, `api_error`).
-- **Cluster Dashboard**: Health status, node/shard counters, document totals, storage metrics, top indices, and one-click **Diagnose with AI**.
+- **Cluster Dashboard & Live Resource Monitoring**: Health status, node/shard counters, document totals, storage metrics, one-click **Diagnose with AI**, plus a dedicated **Monitoring** page with auto-polling time-series graphs for CPU %, JVM Heap %, Disk %, Search QPS & Indexing Rate, Operation Latency, and per-node/index bar charts.
 - **Nodes & Visual Shard Allocation Matrix**: Node CPU/JVM Heap/Disk metrics alongside an interactive `Index × Node` shard matrix (Primary, Replica, Unassigned) with click-to-explain (`_cluster/allocation/explain`).
 - **Indices, Documents, Templates, Aliases, Snapshots & Tasks**: Multi-token smart fuzzy search (e.g. `"logs 2026"`), create/open/close/delete index (with production confirmation), mapping/settings/stats inspector, visual query builder + JSON DSL, inline document CRUD, JSON export, alias & template viewer, snapshot manager, and live `_tasks` monitor.
 - **Multi-Tab REST Console**: Endpoint autocomplete from cluster indices & ES APIs, Query Library, Request History, `Ctrl+Enter` execution, and Copy as cURL / Fetch.

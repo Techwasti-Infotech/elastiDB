@@ -699,6 +699,13 @@ test.describe('ElastiDB Chrome Extension End-to-End', () => {
     await expect(page.getByTestId('cluster-health-badge')).toHaveText('yellow');
     await expect(page.getByText('logs-2026')).toBeVisible();
 
+    // 4b. Resource Monitoring Graphs Check
+    await page.getByTestId('nav-monitoring').click();
+    await expect(page.getByTestId('mon-cpu-kpi')).toContainText('18%');
+    await page.getByRole('button', { name: 'Sample Now' }).click();
+    await expect(page.getByRole('img', { name: 'CPU Utilization (%)' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'JVM Heap & Disk Utilization (%)' })).toBeVisible();
+
     // 5. Nodes & Shards Matrix + Explain Unassigned Shard
     await page.getByTestId('nav-nodes').click();
     await expect(page.getByRole('columnheader', { name: 'es-node-1' })).toBeVisible();

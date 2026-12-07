@@ -7,6 +7,7 @@ import {
   Database,
   FileText,
   Layers,
+  LineChart,
   ListTodo,
   Search,
   Server,
@@ -23,6 +24,7 @@ interface CommandPaletteProps {
 
 const NAV_COMMANDS: Array<{ id: AppPage; label: string; hint: string; icon: React.ReactNode }> = [
   { id: 'dashboard', label: 'Dashboard', hint: 'Cluster health & metrics', icon: <Activity className="w-4 h-4" /> },
+  { id: 'monitoring', label: 'Resource Monitoring', hint: 'Live CPU, JVM heap, disk & QPS graphs', icon: <LineChart className="w-4 h-4" /> },
   { id: 'nodes', label: 'Nodes & Shards', hint: 'Node stats & shard matrix', icon: <Server className="w-4 h-4" /> },
   { id: 'indices', label: 'Indices', hint: 'Manage indices & mappings', icon: <Database className="w-4 h-4" /> },
   { id: 'documents', label: 'Documents Explorer', hint: 'Search, filter & edit docs', icon: <FileText className="w-4 h-4" /> },

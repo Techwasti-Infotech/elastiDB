@@ -255,6 +255,7 @@ export interface ChatMessage {
 
 export type AppPage =
   | 'dashboard'
+  | 'monitoring'
   | 'nodes'
   | 'indices'
   | 'documents'
