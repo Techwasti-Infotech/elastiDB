@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ElastiDB Chrome Extension</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">E</span>
+        <span>ElastiDB Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="guide.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="publishing.html">Publish to CWS</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </nav>
+    </header>
+
+    <main class="container content" style="max-width: 820px">
+      <h1>Privacy Policy for ElastiDB</h1>
+      <p style="color: var(--muted)">Effective Date: December 7, 2026</p>
+
+      <div class="callout">
+        <strong>Summary:</strong> ElastiDB does not collect, track, sell, or transmit your data to
+        any developer-owned backend or analytics server. All configuration and credentials remain in
+        your local browser storage.
+      </div>
+
+      <h2>1. Data Stored Locally</h2>
+      <p>
+        ElastiDB uses Chrome's <code>chrome.storage.local</code> (and optionally
+        <code>chrome.storage.session</code> when "Session-only credentials" is enabled) solely to
+        persist user-entered settings:
+      </p>
+      <ul>
+        <li>Cluster connection profiles (URL, environment tag, authentication credentials)</li>
+        <li>Saved REST Console queries and local request history</li>
+        <li>LLM provider settings (provider URL, model ID, API key) and MCP server endpoints</li>
+        <li>UI preferences (light/dark theme)</li>
+      </ul>
+
+      <h2>2. Network Communication</h2>
+      <p>
+        ElastiDB makes network requests <strong>only</strong> to endpoints you explicitly configure:
+      </p>
+      <ul>
+        <li>Your configured Elasticsearch / OpenSearch clusters</li>
+        <li>Your configured LLM provider API (e.g., OpenAI, Google Gemini, Anthropic, or local Ollama)</li>
+        <li>Your configured MCP (Model Context Protocol) servers</li>
+      </ul>
+      <p>
+        No telemetry, crash reports, advertising trackers, or third-party analytics scripts are
+        included in the extension.
+      </p>
+
+      <h2>3. Read-Only AI Copilot Safeguards</h2>
+      <p>
+        When using the AI Copilot, only read-only cluster metadata and query outputs needed to
+        answer your prompt are shared with your chosen LLM provider. Autonomous write/mutating
+        operations are blocked by the built-in Read-Only Guard.
+      </p>
+
+      <h2>4. Contact</h2>
+      <p>
+        For privacy questions or security reports, please open an issue on
+        <a href="https://github.com/Techwasti-Infotech/elastiDB/issues" target="_blank" rel="noreferrer">
+          GitHub Issues
+        </a>
+        or email <code>techwastiinfotech@gmail.com</code>.
+      </p>
+    </main>
+
+    <footer class="footer">ElastiDB · Techwasti Infotech</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -19,7 +19,8 @@ This guide walks through everything needed to package, submit, and automate rele
      npm run test:e2e
      ```
 3. **Privacy Policy URL**:
-   - Because ElastiDB uses `storage` and `host_permissions`, Google requires a publicly accessible Privacy Policy URL (e.g., hosted on GitHub Pages or a dedicated page in your repository explaining that cluster URLs, queries, and LLM keys are stored locally in the user's browser and sent only to the user-configured Elasticsearch/LLM/MCP endpoints).
+   - ElastiDB includes a public Privacy Policy page in [docs/privacy.html](privacy.html), hosted via GitHub Pages at:
+     `https://techwasti-infotech.github.io/elastiDB/privacy.html`
 
 ---
 

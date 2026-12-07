@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usage Guide — ElastiDB Docs</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">E</span>
+        <span>ElastiDB Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="guide.html" class="active">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="publishing.html">Publish to CWS</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <h4>Usage Guide</h4>
+        <ul>
+          <li><a href="#install">1. Installation</a></li>
+          <li><a href="#clusters">2. Connecting a Cluster</a></li>
+          <li><a href="#dashboard">3. Dashboard &amp; Monitoring</a></li>
+          <li><a href="#shards">4. Nodes &amp; Shard Matrix</a></li>
+          <li><a href="#console">5. Indices, Docs &amp; Console</a></li>
+          <li><a href="#architect">6. Architect &amp; Dev Lab</a></li>
+          <li><a href="#llm-mcp">7. LLM &amp; MCP Setup</a></li>
+          <li><a href="#copilot">8. Read-Only AI Copilot</a></li>
+          <li><a href="#shortcuts">9. Shortcuts</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <h1>ElastiDB Usage Guide</h1>
+        <p>
+          Complete walkthrough of managing Elasticsearch &amp; OpenSearch clusters, viewing live
+          resource graphs, running schema diffs, and using the Read-Only AI Copilot.
+        </p>
+
+        <h2 id="install">1. Installation in Chrome</h2>
+        <pre><code>npm install
+npm run build</code></pre>
+        <p>
+          Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click
+          <strong>Load unpacked</strong>, and select <code>dist/</code>.
+        </p>
+
+        <h2 id="clusters">2. Connecting a Cluster</h2>
+        <ul>
+          <li>Navigate to <strong>Settings → Clusters</strong>.</li>
+          <li>Choose environment tag (<code>local</code>, <code>dev</code>, <code>staging</code>, <code>production</code>). Production clusters enforce name-confirmation on index deletion.</li>
+          <li>Select auth: <code>None</code>, <code>Basic</code>, <code>Elastic API Key</code>, or <code>Bearer Token</code>.</li>
+          <li>Enable <strong>Session-only credentials</strong> to store secrets strictly in <code>chrome.storage.session</code>.</li>
+          <li>Enable <strong>Lock cluster UI as Read-Only</strong> to disable destructive UI buttons.</li>
+        </ul>
+
+        <h2 id="dashboard">3. Dashboard &amp; Resource Monitoring</h2>
+        <img class="screenshot" src="screenshots/01-dashboard.png" alt="Cluster Dashboard" />
+        <p>
+          Click <strong>Monitoring</strong> in the sidebar to view live polling SVG graphs for CPU %,
+          JVM Heap %, Disk %, Search QPS, Indexing/s, latency, per-node JVM bars, and top indices.
+        </p>
+        <img class="screenshot" src="screenshots/10-monitoring.png" alt="Cluster Resource Monitoring" />
+
+        <h2 id="shards">4. Nodes &amp; Shard Allocation Matrix</h2>
+        <img class="screenshot" src="screenshots/02-nodes-shards.png" alt="Nodes and Shards" />
+        <p>
+          Click any shard badge (such as amber unassigned replicas) to call
+          <code>POST /_cluster/allocation/explain</code> and inspect why a shard is unassigned.
+        </p>
+
+        <h2 id="console">5. Indices, Documents &amp; REST Console</h2>
+        <div class="grid-2">
+          <img class="screenshot" src="screenshots/03-indices.png" alt="Indices Page" />
+          <img class="screenshot" src="screenshots/04-documents.png" alt="Documents Explorer" />
+        </div>
+        <img class="screenshot" src="screenshots/05-rest-console.png" alt="REST Console" />
+
+        <h2 id="architect">6. Architect &amp; Developer Lab</h2>
+        <ul>
+          <li><strong>Architecture Audit &amp; Sizing</strong>: Detects oversharded indices, &gt;50 GB shards, zero-replica HA risks, deleted-doc bloat, and high shard-to-heap ratios.</li>
+          <li><strong>Schema Diff &amp; TS Codegen</strong>: Compares any two indices' mappings and generates TypeScript interfaces directly from <code>_mapping</code>.</li>
+          <li><strong>Text Analyzer Workbench</strong>: Calls <code>/_analyze</code> to inspect tokens, positions, and offsets.</li>
+          <li><strong>Query Profiler</strong>: Executes <code>_search</code> with <code>profile: true</code> and ranks Lucene execution phases.</li>
+        </ul>
+        <div class="grid-2">
+          <img class="screenshot" src="screenshots/06-architect-audit.png" alt="Architect Audit" />
+          <img class="screenshot" src="screenshots/07-schema-diff-ts.png" alt="Schema Diff and TS Codegen" />
+        </div>
+
+        <h2 id="llm-mcp">7. LLM Providers &amp; MCP Servers</h2>
+        <p>
+          Configure <strong>OpenAI (GPT)</strong>, <strong>Google Gemini</strong>,
+          <strong>Anthropic Claude</strong>, or <strong>OpenAI-compatible</strong> endpoints
+          (Ollama, Groq, OpenRouter, LM Studio) in <strong>Settings → LLM Providers</strong>.
+        </p>
+        <img class="screenshot" src="screenshots/09-settings-mcp.png" alt="MCP Server Discovery" />
+        <p>
+          In <strong>Settings → MCP Servers</strong>, discovered tools are automatically vetted by
+          <code>readonlyGuard.ts</code>; write/destructive MCP tools are blocked and struck through.
+        </p>
+
+        <h2 id="copilot">8. Read-Only AI Copilot</h2>
+        <img class="screenshot" src="screenshots/08-ai-copilot-readonly.png" alt="Read-Only AI Copilot" />
+        <div class="callout callout-warn">
+          <strong>Strict Read-Only Guarantee:</strong> Chat execution blocks all <code>PUT</code>,
+          <code>DELETE</code>, <code>PATCH</code>, and mutating <code>POST</code> requests. When you
+          request a write operation, Copilot renders a reviewable <strong>Write Suggestion</strong>
+          card with an <strong>Open in REST Console</strong> button.
+        </div>
+
+        <h2 id="shortcuts">9. Keyboard Shortcuts</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Shortcut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Ctrl+K</code> / <code>Cmd+K</code></td><td>Open Quick Jump Command Palette</td></tr>
+            <tr><td><code>Ctrl+Enter</code> / <code>Cmd+Enter</code></td><td>Send request in REST Console</td></tr>
+            <tr><td><code>Enter</code> / <code>Shift+Enter</code></td><td>Send Copilot message / newline</td></tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+
+    <footer class="footer">ElastiDB Documentation · <a href="privacy.html">Privacy Policy</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

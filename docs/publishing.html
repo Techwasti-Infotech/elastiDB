@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Publish to Chrome Web Store — ElastiDB Docs</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">E</span>
+        <span>ElastiDB Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="guide.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="publishing.html" class="active">Publish to CWS</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <h4>Publishing</h4>
+        <ul>
+          <li><a href="#package">1. Package ZIP</a></li>
+          <li><a href="#listing">2. Store Listing</a></li>
+          <li><a href="#permissions">3. Permissions &amp; Privacy</a></li>
+          <li><a href="#automation">4. Automated Releases</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <h1>Publishing ElastiDB to the Chrome Web Store</h1>
+
+        <h2 id="package">1. Build &amp; Package the Extension ZIP</h2>
+        <p>Ensure <code>manifest.json</code> sits at the root of the ZIP archive:</p>
+        <pre><code>npm run build
+cd dist &amp;&amp; zip -r ../elastidb-chrome-extension.zip .</code></pre>
+        <p>Or on Windows PowerShell:</p>
+        <pre><code>npm run build
+Compress-Archive -Path dist\* -DestinationPath elastidb-chrome-extension.zip -Force</code></pre>
+
+        <h2 id="listing">2. Store Listing Details</h2>
+        <ul>
+          <li><strong>Name:</strong> <code>ElastiDB — Elasticsearch &amp; OpenSearch Studio + AI Copilot</code></li>
+          <li><strong>Category:</strong> <code>Developer Tools</code></li>
+          <li><strong>Store Icon:</strong> <code>public/icons/icon128.png</code> (128×128 PNG)</li>
+          <li><strong>Privacy Policy URL:</strong> <code>https://techwasti-infotech.github.io/elastiDB/privacy.html</code></li>
+        </ul>
+
+        <h2 id="permissions">3. Permission Justifications</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Justification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Stores cluster configs, saved queries, LLM providers, and MCP servers locally (or session-only credentials in <code>chrome.storage.session</code>).</td>
+            </tr>
+            <tr>
+              <td><code>tabs</code></td>
+              <td>Opens the full-page studio (<code>index.html</code>) when triggered from the popup launcher.</td>
+            </tr>
+            <tr>
+              <td><code>http://*/*</code>, <code>https://*/*</code></td>
+              <td>Connects directly to user-configured Elasticsearch/OpenSearch clusters, LLM APIs, and MCP servers without CORS failures.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="automation">4. Automated Releases via GitHub Actions</h2>
+        <p>
+          Configure secrets <code>CHROME_EXTENSION_ID</code>, <code>CHROME_CLIENT_ID</code>,
+          <code>CHROME_CLIENT_SECRET</code>, <code>CHROME_REFRESH_TOKEN</code> and variable
+          <code>ENABLE_CWS_PUBLISH=true</code>, then push a tag (<code>git tag v1.0.1 &amp;&amp; git push --tags</code>)
+          to trigger <code>.github/workflows/release.yml</code>.
+        </p>
+      </main>
+    </div>
+
+    <footer class="footer">ElastiDB Documentation · <a href="privacy.html">Privacy Policy</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

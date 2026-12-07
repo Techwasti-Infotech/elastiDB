@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contributing &amp; Pull Requests — ElastiDB Docs</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">E</span>
+        <span>ElastiDB Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="guide.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="contributing.html" class="active">Contributing</a>
+        <a href="publishing.html">Publish to CWS</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <h4>Contributing</h4>
+        <ul>
+          <li><a href="#setup">Local Dev Setup</a></li>
+          <li><a href="#rules">Security Invariants</a></li>
+          <li><a href="#pr">Pull Request Guide</a></li>
+          <li><a href="#ci">CI Pipeline</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <h1>Contributing &amp; Pull Request Guide</h1>
+
+        <h2 id="setup">Local Development Setup</h2>
+        <pre><code>git clone https://github.com/Techwasti-Infotech/elastiDB.git
+cd elastiDB
+npm install
+npm run typecheck
+npm run test:unit
+npm run build
+npm run test:e2e</code></pre>
+
+        <h2 id="rules">Non-Negotiable Security Rules</h2>
+        <ul>
+          <li>Every autonomous LLM/chat action and MCP tool must pass through <code>src/services/readonlyGuard.ts</code>.</li>
+          <li>Write requests asked in chat must emit a <code>WriteQuerySuggestion</code> card rather than executing against the cluster.</li>
+          <li>Never commit API keys, cluster tokens, or personal credentials.</li>
+        </ul>
+
+        <h2 id="pr">Pull Request Checklist</h2>
+        <ol>
+          <li>Create a branch from <code>main</code> (e.g., <code>feat/ilm-explorer</code> or <code>fix/shard-filter</code>).</li>
+          <li>Follow Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>test:</code>, <code>chore:</code>).</li>
+          <li>Verify <code>npm run typecheck</code>, <code>npm run test:unit</code>, <code>npm run build</code>, and <code>npm run test:e2e</code> pass with zero console/page errors.</li>
+          <li>If UI changed, regenerate screenshots via <code>node scripts/capture-screenshots.mjs</code>.</li>
+        </ol>
+
+        <h2 id="ci">CI Pipeline Checks</h2>
+        <p>
+          Every PR to <code>main</code> runs <code>.github/workflows/ci.yml</code> (typecheck, Vitest
+          unit tests, MV3 build, manifest validation, Playwright E2E extension tests under Xvfb, and
+          <code>elastidb-chrome-extension.zip</code> packaging).
+        </p>
+      </main>
+    </div>
+
+    <footer class="footer">ElastiDB Documentation · <a href="privacy.html">Privacy Policy</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

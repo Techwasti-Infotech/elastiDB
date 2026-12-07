@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture &amp; Security — ElastiDB Docs</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">E</span>
+        <span>ElastiDB Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="guide.html">Usage Guide</a>
+        <a href="architecture.html" class="active">Architecture</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="publishing.html">Publish to CWS</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <h4>Architecture</h4>
+        <ul>
+          <li><a href="#stack">MV3 Stack</a></li>
+          <li><a href="#guard">Read-Only Guard</a></li>
+          <li><a href="#grounding">Anti-Hallucination Loop</a></li>
+          <li><a href="#storage">Credential Isolation</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <h1>Architecture &amp; Security Design</h1>
+
+        <h2 id="stack">Manifest V3 Stack</h2>
+        <p>
+          ElastiDB is built with <strong>React 18</strong>, <strong>TypeScript</strong>,
+          <strong>Tailwind CSS v4</strong>, and <strong>Vite</strong> bundling three MV3 entrypoints:
+          <code>index.html</code> (Studio UI), <code>popup.html</code> (Toolbar Launcher), and
+          <code>background.js</code> (Service Worker).
+        </p>
+        <pre><code>src/
+├── background/background.ts     # MV3 service worker
+├── popup/main.tsx               # Quick launcher popup
+├── context/AppContext.tsx       # Cluster, REST, LLM, MCP &amp; Copilot state
+├── services/
+│   ├── readonlyGuard.ts         # HTTP &amp; MCP read-only safety gate
+│   ├── esClient.ts              # Elasticsearch / OpenSearch REST client
+│   ├── llmClient.ts             # OpenAI, Gemini &amp; Anthropic tool-calling loop
+│   ├── mcpClient.ts             # Streamable HTTP / JSON-RPC MCP client
+│   ├── architectAnalyzer.ts     # Audit, capacity sizing, schema diff, TS codegen, profiler
+│   ├── metricsSampler.ts        # Live resource polling &amp; throughput delta calculator
+│   └── storage.ts               # chrome.storage.local &amp; session abstraction
+└── pages/                       # Dashboard, Monitoring, Nodes, Indices, Docs, Console, ArchitectLab</code></pre>
+
+        <h2 id="guard">Strict Read-Only Chat Execution Guard</h2>
+        <p>
+          Every autonomous query from the AI Copilot passes through
+          <code>validateReadOnlyEsRequest(method, path, body)</code> in
+          <code>src/services/readonlyGuard.ts</code> before any network request is made:
+        </p>
+        <ul>
+          <li><strong>HTTP Methods:</strong> <code>PUT</code>, <code>DELETE</code>, <code>PATCH</code> are unconditionally blocked.</li>
+          <li><strong>POST Allowlist:</strong> Only explicit read-only endpoints (<code>_search</code>, <code>_msearch</code>, <code>_count</code>, <code>_validate/query</code>, <code>_explain</code>, <code>_analyze</code>, <code>_field_caps</code>, <code>_sql</code> without DDL/DML, <code>_mget</code>) are allowed.</li>
+          <li><strong>Path Traversal Defense:</strong> Resolves dot segments (<code>..</code>) before checking <code>FORBIDDEN_WRITE_PATH_SEGMENTS</code> (<code>_bulk</code>, <code>_doc</code>, <code>_update</code>, <code>_delete_by_query</code>, <code>_reindex</code>, <code>_close</code>, etc.).</li>
+          <li><strong>MCP Default-Deny:</strong> Tools with <code>destructiveHint: true</code>, <code>readOnlyHint: false</code>, write verbs in their name, or missing read-only annotations are blocked.</li>
+        </ul>
+
+        <h2 id="grounding">Anti-Hallucination Grounding Loop</h2>
+        <p>
+          The Copilot system prompt requires calling live cluster inspection tools
+          (<code>get_cluster_overview</code>, <code>list_indices</code>,
+          <code>get_index_mapping</code>, <code>audit_cluster_architecture</code>, etc.) before
+          answering. All tool calls and outputs are surfaced in the UI's
+          <strong>Verified Tool Calls</strong> trace.
+        </p>
+
+        <h2 id="storage">Credential Storage Isolation</h2>
+        <p>
+          When <strong>Session-only credentials</strong> is enabled on a cluster profile,
+          <code>password</code>, <code>apiKey</code>, and <code>bearerToken</code> are stripped from
+          <code>chrome.storage.local</code> and stored strictly in <code>chrome.storage.session</code>.
+        </p>
+      </main>
+    </div>
+
+    <footer class="footer">ElastiDB Documentation · <a href="privacy.html">Privacy Policy</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>

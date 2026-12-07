@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElastiDB — Elasticsearch &amp; OpenSearch Studio + Read-Only AI Copilot</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">E</span>
+        <span>ElastiDB Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Overview</a>
+        <a href="guide.html">Usage Guide</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="contributing.html">Contributing</a>
+        <a href="publishing.html">Publish to CWS</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="pill">Chrome Extension MV3 · Elasticsearch v1–v9 &amp; OpenSearch v1–v3</span>
+        <h1>Manage Clusters, Monitor Resources &amp; Chat Safely with Your Search Data</h1>
+        <p>
+          <strong>ElastiDB</strong> brings Elasticvue-class cluster management, live resource monitoring
+          graphs, an Architect &amp; Developer Lab, and a <strong>strictly read-only, grounded AI Copilot</strong>
+          with MCP server support directly into Chrome.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="guide.html">Read Usage Guide</a>
+          <a class="btn" href="publishing.html">Publish to Chrome Web Store</a>
+          <a class="btn" href="https://github.com/Techwasti-Infotech/elastiDB" target="_blank" rel="noreferrer">
+            GitHub Repository
+          </a>
+        </div>
+      </section>
+
+      <section class="grid-3">
+        <div class="card">
+          <h3>Live Resource Monitoring Graphs</h3>
+          <p>
+            Track real-time CPU %, JVM Heap %, Disk usage, Search QPS, Indexing/s, operation latency,
+            and per-node/index breakdowns with auto-polling.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Architect &amp; Developer Lab</h3>
+          <p>
+            Deterministic shard/sizing audits, interactive capacity calculator, mapping diff,
+            TypeScript interface codegen, <code>_analyze</code> debugger, and Lucene profiler.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Read-Only AI Copilot + MCP</h3>
+          <p>
+            Connect OpenAI, Gemini, Claude, or Ollama plus MCP servers. Enforces strict read-only
+            guardrails and emits reviewable Write Suggestion cards for the REST Console.
+          </p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 1.5rem">
+        <h3>Quick Start (Unpacked Chrome Extension)</h3>
+        <pre><code>git clone https://github.com/Techwasti-Infotech/elastiDB.git
+cd elastiDB
+npm install
+npm run build</code></pre>
+        <p>
+          Open <code>chrome://extensions</code> → enable <strong>Developer mode</strong> → click
+          <strong>Load unpacked</strong> → select the generated <code>dist/</code> folder.
+        </p>
+      </section>
+
+      <h2 style="margin-top: 2.2rem">Feature Tour</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom: 0.65rem">Read-Only Grounded AI Copilot</h3>
+          <img
+            class="screenshot"
+            src="screenshots/08-ai-copilot-readonly.png"
+            alt="ElastiDB Read-Only AI Copilot with Verified Tool Calls and Write Suggestion"
+          />
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 0.65rem">Cluster Resource Monitoring Graphs</h3>
+          <img
+            class="screenshot"
+            src="screenshots/10-monitoring.png"
+            alt="ElastiDB Live Cluster Resource Monitoring Graphs"
+          />
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 0.65rem">Architect Audit &amp; Capacity Planner</h3>
+          <img
+            class="screenshot"
+            src="screenshots/06-architect-audit.png"
+            alt="ElastiDB Architect Audit and Capacity Planner"
+          />
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 0.65rem">Nodes &amp; Visual Shard Matrix</h3>
+          <img
+            class="screenshot"
+            src="screenshots/02-nodes-shards.png"
+            alt="ElastiDB Nodes and Shard Allocation Matrix"
+          />
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      ElastiDB · Maintained by Techwasti Infotech ·
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="contributing.html">Contributing</a>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -53,6 +53,7 @@ npm run build
 
 ## Documentation & Guides
 
+- **GitHub Pages Docs Portal:** [https://techwasti-infotech.github.io/elastiDB/](https://techwasti-infotech.github.io/elastiDB/) (Privacy Policy: `https://techwasti-infotech.github.io/elastiDB/privacy.html`) — deployed automatically via [.github/workflows/pages.yml](.github/workflows/pages.yml)
 - **[Usage Guide](docs/USAGE_GUIDE.md)** — Step-by-step walkthrough of every feature, LLM/MCP setup, and shortcuts
 - **[Architecture & Security Design](docs/ARCHITECTURE.md)** — MV3 extension structure, Read-Only Guard rules, and grounding loop
 - **[Chrome Web Store Publishing Guide](docs/CHROME_WEB_STORE_PUBLISHING.md)** — Packaging, store listing, permission justifications, and automated CWS release setup
